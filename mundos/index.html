@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundos 3D en tiempo real · Santiago Luna Schiavi</title>
+<meta name="description" content="Dos mundos 3D procedurales en tiempo real hechos con WebGPU: Aqua Horizon (Frutiger Aero) y Vigil of the Hollow Crown (dark fantasy).">
+<meta property="og:title" content="Mundos 3D en tiempo real (WebGPU)">
+<meta property="og:description" content="Explora dos mundos procedurales directamente en el navegador.">
+<meta property="og:image" content="https://santiluna99.github.io/mundos/img/aqua-horizon.jpg">
+<style>
+  *{box-sizing:border-box}
+  html{min-height:100%;background:radial-gradient(circle at 20% 0%,#eafcff 0,#9fdcf6 40%,#3aa6dc 100%)}
+  body{margin:0;min-height:100vh;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#0b3a5a;
+    background:transparent}
+  header{text-align:center;padding:48px 20px 18px}
+  h1{margin:0;font-size:clamp(26px,5vw,42px);font-weight:600;letter-spacing:.02em;color:#fff;text-shadow:0 2px 6px rgba(0,80,140,.45)}
+  header p{margin:10px auto 0;max-width:640px;font-size:16px;line-height:1.55;color:#053c5f}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:1100px;margin:22px auto;padding:0 20px}
+  .card{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(225,246,255,.62));
+    border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(0,60,110,.25),inset 0 1px 0 #fff}
+  .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .card .body{padding:18px 20px 22px}
+  .card h2{margin:0 0 6px;font-size:22px;color:#05679e}
+  .card.dark h2{color:#4a2a6a}
+  .card p{margin:0 0 14px;font-size:14.5px;line-height:1.55}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14.5px;color:#fff;
+    background:linear-gradient(180deg,#7fd8ff,#1a9ad8 55%,#0f86c4);border:1px solid #0d7ab3;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(0,70,120,.3)}
+  .btn.alt{color:#05679e;background:linear-gradient(180deg,#fff,#d9f2ff);border-color:#9cd3f0}
+  .card.dark .btn{background:linear-gradient(180deg,#a77fd6,#5b3a8c 55%,#432a6a);border-color:#3c2560}
+  .note{max-width:1060px;margin:10px auto 40px;padding:14px 20px;border-radius:16px;font-size:14px;line-height:1.6;
+    background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9)}
+  .note b{color:#05679e}
+  #gpu{font-weight:600}
+  .ok{color:#0a7a3c}.bad{color:#b03a2e}
+  footer{text-align:center;padding:0 20px 34px;font-size:14px}
+  footer a{color:#fff;text-shadow:0 1px 2px rgba(0,60,110,.6)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mundos 3D en tiempo real</h1>
+  <p>Dos mundos completamente procedurales: terreno, agua, cielo, edificios, vegetación y criaturas se generan con código al cargar la página. Están escritos con WebGPU y shaders WGSL propios, sin motores ni librerías, y se exploran directo en el navegador.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <img src="img/aqua-horizon.jpg" alt="Ciudad de vidrio azul sobre una isla tropical en Aqua Horizon">
+    <div class="body">
+      <h2>Aqua Horizon</h2>
+      <p>Un archipiélago tropical en estilo Frutiger Aero: ciudad de torres de vidrio, monorriel sobre el mar, cúpula de selva, esfera de vidrio flotante, túnel submarino, cascadas con arcoíris, delfines y mantarrayas. Agua con olas, reflejos, refracción y cáusticas, y nubes volumétricas.</p>
+      <div class="btns">
+        <a class="btn" href="aqua-horizon/">Explorar</a>
+        <a class="btn alt" href="aqua-horizon/movil.html">Versión móvil</a>
+      </div>
+    </div>
+  </div>
+  <div class="card dark">
+    <img src="img/dark-fantasy.jpg" alt="Catedral gótica iluminada bajo la luna en Vigil of the Hollow Crown">
+    <div class="body">
+      <h2>Vigil of the Hollow Crown</h2>
+      <p>Un mundo dark fantasy bajo la luna: catedral gótica con rosetón, castillo en ruinas, cementerio, rocas flotantes, niebla volumétrica, relámpagos y criaturas que patrullan. Lleva una linterna (tecla L) para alumbrar las zonas oscuras.</p>
+      <div class="btns">
+        <a class="btn" href="dark-fantasy/">Explorar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <b>Controles:</b> en PC, WASD para moverse, Q/E para bajar y subir, Shift para ir rápido y el ratón para mirar (haz clic en la vista para capturarlo y usa Esc para soltarlo). En Aqua Horizon, F activa el recorrido automático y 1–0 cambia de punto de vista. En móvil hay flechas táctiles y se arrastra el dedo para mirar.<br>
+  <b>Requisitos:</b> un navegador con WebGPU (Chrome o Edge actualizados en PC y Android, o Safari en iOS 26 o superior) y una tarjeta gráfica decente. En equipos modestos puede ir lento.<br>
+  Tu navegador: <span id="gpu">comprobando…</span>
+</div>
+
+<footer><a href="../">← Volver al portafolio</a></footer>
+
+<script>
+  (async () => {
+    const el = document.getElementById('gpu');
+    try {
+      const a = navigator.gpu && await navigator.gpu.requestAdapter();
+      if (a) { el.textContent = 'tiene WebGPU, ¡listo para explorar!'; el.className = 'ok'; }
+      else { el.textContent = 'no tiene WebGPU disponible; prueba con Chrome o Edge actualizados.'; el.className = 'bad'; }
+    } catch (e) { el.textContent = 'no tiene WebGPU disponible; prueba con Chrome o Edge actualizados.'; el.className = 'bad'; }
+  })();
+</script>
+</body>
+</html>
